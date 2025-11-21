@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HAPPY BIRTHDAY SHINEEEE!</title>
+<style>
+    body {
+        font-family: 'Poppins', sans-serif;
+        margin: 0;
+        padding: 0;
+        background: #E0F7FA;
+        overflow-x: hidden;
+    }
+    header {
+        position: sticky;
+        top: 0;
+        background: #C8E6C9;
+        padding: 15px;
+        text-align: center;
+        z-index: 1000;
+        box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+    nav a {
+        margin: 0 10px;
+        text-decoration: none;
+        color: #444;
+        font-weight: 600;
+    }
+    nav a:hover { color: #1E88E5; }
+
+    section {
+        min-height: 100vh;
+        padding: 50px;
+        text-align: center;
+        position: relative;
+        animation: fadeIn 1s ease;
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    h2 { font-size: 2rem; }
+
+    .message-box {
+        background: #FFFFFF;
+        padding: 20px;
+        margin: 20px auto;
+        border-radius: 15px;
+        width: 80%;
+        box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        border-left: 6px solid #A5D6A7;
+        animation: floatIn 1.2s ease;
+    }
+
+    @keyframes floatIn {
+        0% { opacity: 0; transform: translateX(-30px); }
+        100% { opacity: 1; transform: translateX(0); }
+    }
+
+    img {
+        max-width: 90%;
+        border-radius: 20px;
+        border: 6px solid #D6F5F5;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        animation: softPop 1s ease;
+        margin: 15px 0;
+    }
+
+    @keyframes softPop {
+        0% { transform: scale(0.9); opacity: 0; }
+        100% { transform: scale(1); opacity: 1; }
+    }
+
+    button {
+        padding: 12px 25px;
+        background-color: #B2DFDB;
+        border: none;
+        border-radius: 10px;
+        cursor: pointer;
+        font-size: 16px;
+        margin-top: 10px;
+        transition: 0.3s;
+    }
+    button:hover {
+        background-color: #80CBC4;
+        transform: scale(1.05);
+    }
+
+    /* Floating hearts */
+    .heart {
+        position: fixed;
+        bottom: -10px;
+        color: #FF8FAB;
+        font-size: 20px;
+        animation: floatUp 4s linear infinite;
+        opacity: 0.7;
+        z-index: 999;
+    }
+
+    @keyframes floatUp {
+        0% { transform: translateY(0); opacity: 0.7; }
+        100% { transform: translateY(-800px); opacity: 0; }
+    }
+
+    /* Cover Page */
+    #cover {
+        background: linear-gradient(to bottom, #E0F7FA, #C8E6C9);
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .cover-box {
+        background: white;
+        padding: 40px;
+        border-radius: 20px;
+        box-shadow: 0 0 20px rgba(0,0,0,0.1);
+        width: 70%;
+        animation: fadeIn 1.5s ease;
+    }
+
+    .cover-box h1 {
+        font-size: 2.8rem;
+        color: #4E6E6E;
+    }
+
+    /* Cake candle */
+    #cake {
+        position: relative;
+        display: inline-block;
+        margin: 20px 0;
+    }
+
+    #candle {
+        width: 10px;
+        height: 30px;
+        background: #FFB74D;
+        position: absolute;
+        top: -30px;
+        left: 50%;
+        transform: translateX(-50%);
+        border-radius: 3px;
+        animation: flicker 0.3s infinite;
+    }
+
+    @keyframes flicker {
+        0%, 100% { opacity: 1; }
+        50% { opacity: 0.5; }
+    }
+
+    .quiz-option {
+        display: block;
+        margin: 10px auto;
+        padding: 10px 15px;
+        background: #C8E6C9;
+        border-radius: 10px;
+        cursor: pointer;
+        width: 200px;
+        transition: 0.3s;
+    }
+
+    .quiz-option:hover {
+        background: #A5D6A7;
+    }
+
+</style>
+</head>
+<body>
+
+<!-- Floating Hearts JS -->
+<script>
+setInterval(() => {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (Math.random() * 15 + 10) + "px";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 4000);
+}, 500);
+</script>
+
+<!-- REAL Confetti -->
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+<script>
+function showConfetti() {
+    confetti({ particleCount: 200, spread: 90, origin: { y: 0.6 } });
+}
+</script>
+
+<header>
+    <h1>🎉 Blessed Happy 19th Birthday babyy ko 🎉</h1>
+    <nav>
+        <a href="#cover">Cover</a>
+        <a href="#babykotoeh">Baby Ko</a>
+        <a href="#messages">Messages</a>
+        <a href="#photos">Photos</a>
+        <a href="#quiz">Quiz</a>
+        <a href="#wishes">Wishes</a>
+        <a href="#surprise">Surprise</a>
+        <a href="#thankyou">Thank You</a>
+        <a href="#closing">Closing</a>
+    </nav>
+</header>
+
+<section id="cover">
+    <div class="cover-box">
+        <h1>Happy Birthday Shine my babyyy 💖</h1>
+        <p style="font-size: 1.2rem; color:#555;">I made something super special just for you.  All for you, baby.</p>
+        <button onclick="scrollToSection('babykotoeh')">lezzzgow</button>
+    </div>
+</section>
+
+<section id="babykotoeh" style="background:#C8E6C9;">
+    <h2>ur so cutie i miss you so much</h2>
+    <p>kahit na inaaway mo ko palagi nyenye</p>
+    <img src="images/image1.jpg">
+    <img src="images/image2.jpg">
+    <button onclick="scrollToSection('messages')">Next</button>
+</section>
+
+<section id="messages" style="background:#E0F7FA;">
+    <h2>Messages for You</h2>
+    <div class="message-box">so ayon baby… happy happiest birthday sa’yo. i can't be with you physically, pero sana mafeel mo yung love ko dito habang binabasa mo ’to, sobrang effort ang nilaan ko dito sana worth it</div>
+    <div class="message-box">kahit apaka kulit at sweet mo, love na love parin kita. I’m so thankful na ikaw yung napunta sa life ko. Ikaw yung sunshine ko kahit rainy days yieeee enebe</div>
+    <div class="message-box">i hope habang nag eexplore ka dito, mapapasaya kita. and ikaw yung hindi ko ipagpapalit kahit kanino. ayieeeh  keleg ka ba💕</div>
+    <button onclick="scrollToSection('photos')">Next</button>
+</section>
+
+<section id="photos" style="background:#C8E6C9;">
+    <h2>Photos</h2>
+    <img src="images/photo1.jpg">
+    <img src="images/photo2.jpg">
+    <div class="message-box">one of my favorite pic moooo</div>
+    <button onclick="scrollToSection('quiz')">Next</button>
+</section>
+
+<section id="quiz" style="background:#E0F7FA;">
+    <h2>Fun Quiz!</h2>
+    <p>Which snack do I secretly love the most? HAHA (madali lang!)</p>
+    <div class="quiz-option" onclick="quizAnswer('wrong')">Cookies</div>
+    <div class="quiz-option" onclick="quizAnswer('wrong')">Chips</div>
+    <div class="quiz-option" onclick="quizAnswer('wrong')">Bread</div>
+    <div class="quiz-option" onclick="quizAnswer('correct')">Chocolate</div>
+    <div class="quiz-option" onclick="quizAnswer('wrong')">Something salty</div>
+    <div class="quiz-option" onclick="quizAnswer('wrong')">Ice cream</div>
+    <div class="quiz-option" onclick="quizAnswer('wrong')">Ikaw yieeeh</div>
+    <button onclick="scrollToSection('wishes')">Next</button>
+</section>
+
+<section id="wishes" style="background:#C8E6C9;">
+    <h2>Birthday Wishes</h2>
+    <div class="message-box">first of all… super proud ako sa’yo. sa lahat ng ginagawa mo, sa lahat ng achievements mo, at sa lahat ng growth mo. Sana matupad lahat kung ano man ang desire ng puso mo.</div>
+    <div class="message-box">deserve mo ng happiness, peace, at love. hindi lang mula sa akin, pero sa lahat ng tao sa paligid mo. Stay cute, stay makulit, wag magbago yung pagiging masiyahin mo ha kasi doon kita/namin nakilala</div>
+    <button onclick="scrollToSection('surprise')">Next</button>
+</section>
+
+<section id="surprise" style="background:#E0F7FA;">
+    <h2>🎉 Surprise click mo baby🎉</h2>
+    <p>Click baby for confetti shower and your birthday cake 🎂💖:</p>
+
+    <!-- Cake with Candle -->
+    <div id="cake">
+        <img src="images/cake.jpg" alt="Birthday Cake" style="width:200px;">
+        <div id="candle"></div>
+    </div>
+
+    <button onclick="showConfetti()">SHOWER ME WITH CONFETTI</button>
+    <button onclick="scrollToSection('thankyou')">Next</button>
+</section>
+
+<section id="thankyou" style="background:#C8E6C9;">
+    <h2>Thank You</h2>
+    <p>thank you for being you… for being shine… for being my baby 💕</p>
+    <button onclick="scrollToSection('closing')">Next</button>
+</section>
+
+<section id="closing" style="background:#E0F7FA;">
+    <h2>Happy Birthday ulit baby ko 😘</h2>
+    <p>i love you. sobra. more than you think. 💖</p>
+    <button onclick="scrollToSection('cover')">Back to Top</button>
+</section>
+
+<script>
+function scrollToSection(id) {
+    document.getElementById(id).scrollIntoView({behavior:'smooth'});
+}
+
+function quizAnswer(result) {
+    if(result === 'correct') {
+        alert("yieeee smart mo naman baby ko 😭💖 emee lang po IKAW ang aking favorite snack hehe");
+    } else {
+        const wrongMessages = [
+            "wala try ulit 😛",
+            "ooopsss hindi ito 😜",
+            "aysus iba pa hehe 😝"
+        ];
+        const randomMsg = wrongMessages[Math.floor(Math.random() * wrongMessages.length)];
+        alert(randomMsg);
+    }
+}
+</script>
+
+</body>
+</html>
